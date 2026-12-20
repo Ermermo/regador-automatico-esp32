@@ -1,0 +1,445 @@
+[
+  {
+    "id": "01924bb36f0340e1",
+    "type": "tab",
+    "label": "Fluxo 1",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "d15f441531609c57",
+    "type": "mqtt in",
+    "z": "01924bb36f0340e1",
+    "name": "",
+    "topic": "horta/umidade",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "745d424c9ea7a36f",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 110,
+    "y": 320,
+    "wires": [
+      [
+        "fba31ae3cc9fba19",
+        "548430747bffa648"
+      ]
+    ]
+  },
+  {
+    "id": "fba31ae3cc9fba19",
+    "type": "debug",
+    "z": "01924bb36f0340e1",
+    "name": "debug 1",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 300,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "9081fc83cdec43d3",
+    "type": "ui-gauge",
+    "z": "01924bb36f0340e1",
+    "name": "Gauge - Umidade",
+    "group": "cb293b419a993c01",
+    "order": 3,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 3,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Umidade do solo",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#ea5353",
+        "text": "",
+        "textType": "label"
+      },
+      {
+        "from": "30",
+        "color": "#ffc800",
+        "text": "",
+        "textType": "value"
+      },
+      {
+        "from": "60",
+        "color": "#5cd65c",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "100",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 650,
+    "y": 360,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "d54dae2721295897",
+    "type": "ui-chart",
+    "z": "01924bb36f0340e1",
+    "group": "cb293b419a993c01",
+    "name": "",
+    "label": "Histórico de umidade",
+    "order": 4,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "100",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0095ff",
+      "#ff0000",
+      "#ff7f0e",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": 8,
+    "className": "",
+    "interpolation": "linear",
+    "x": 660,
+    "y": 420,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "d54498ae61a8fd04",
+    "type": "ui-text",
+    "z": "01924bb36f0340e1",
+    "group": "cb293b419a993c01",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "name": "Umidade do solo",
+    "label": "Umidade atual",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 650,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "7fb2635175271956",
+    "type": "ui-button",
+    "z": "01924bb36f0340e1",
+    "group": "cb293b419a993c01",
+    "name": "",
+    "label": "Irrigar (1 segundo)",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "1",
+    "payloadType": "num",
+    "topic": "horta/bomba/comando",
+    "topicType": "msg",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 670,
+    "y": 640,
+    "wires": [
+      [
+        "913db54bcb4cbaaa"
+      ]
+    ]
+  },
+  {
+    "id": "913db54bcb4cbaaa",
+    "type": "trigger",
+    "z": "01924bb36f0340e1",
+    "name": "",
+    "op1": "1",
+    "op2": "0",
+    "op1type": "num",
+    "op2type": "num",
+    "duration": "1",
+    "extend": false,
+    "overrideDelay": false,
+    "units": "s",
+    "reset": "",
+    "bytopic": "all",
+    "topic": "topic",
+    "outputs": 1,
+    "x": 860,
+    "y": 600,
+    "wires": [
+      [
+        "c6f39699dd7463d2"
+      ]
+    ]
+  },
+  {
+    "id": "c6f39699dd7463d2",
+    "type": "mqtt out",
+    "z": "01924bb36f0340e1",
+    "name": "",
+    "topic": "horta/bomba/comando",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "745d424c9ea7a36f",
+    "x": 1060,
+    "y": 600,
+    "wires": []
+  },
+  {
+    "id": "548430747bffa648",
+    "type": "function",
+    "z": "01924bb36f0340e1",
+    "name": "Converter para porcentagem",
+    "func": "let leitura = Number(msg.payload);\n\nlet porcentagem = ((2800 - leitura) / 1800) * 100;\n\nmsg.payload = Math.max(0, Math.min(100, Math.round(porcentagem)));\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 420,
+    "wires": [
+      [
+        "9081fc83cdec43d3",
+        "d54dae2721295897",
+        "d54498ae61a8fd04",
+        "8b458fb83b5108e2"
+      ]
+    ]
+  },
+  {
+    "id": "8b458fb83b5108e2",
+    "type": "function",
+    "z": "01924bb36f0340e1",
+    "name": "Controle automático",
+    "func": "let umidade = Number(msg.payload);\n\nlet ultimaIrrigacao = context.get(\"ultimaIrrigacao\") || 0;\nlet agora = Date.now();\n\nif (umidade <= 45 && agora - ultimaIrrigacao >= 1 * 60 * 1000) {\n    context.set(\"ultimaIrrigacao\", agora);\n\n    msg.payload = 1;\n    msg.topic = \"horta/bomba/comando\";\n\n    return msg;\n}\n\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 660,
+    "y": 560,
+    "wires": [
+      [
+        "913db54bcb4cbaaa"
+      ]
+    ]
+  },
+  {
+    "id": "745d424c9ea7a36f",
+    "type": "mqtt-broker",
+    "name": "Configure o IP do broker",
+    "broker": "SEU_IP_DO_BROKER",
+    "port": 1883,
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "cb293b419a993c01",
+    "type": "ui-group",
+    "name": "Monitoramento",
+    "page": "cd5c39f44b3040af",
+    "width": 6,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "cd5c39f44b3040af",
+    "type": "ui-page",
+    "name": "Monitoramento",
+    "ui": "9dfce9f4fbb92d90",
+    "path": "/page1",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "93d19828f0387d41",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "9dfce9f4fbb92d90",
+    "type": "ui-base",
+    "name": "My Dashboard",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "93d19828f0387d41",
+    "type": "ui-theme",
+    "name": "Default Theme",
+    "colors": {
+      "surface": "#fcfcfd",
+      "primary": "#0d74ce",
+      "bgPage": "#f9f9fb",
+      "groupBg": "#ffffff",
+      "groupOutline": "#d9d9e0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "3bbbea79bc3d1d24",
+    "type": "global-config",
+    "env": [],
+    "modules": {
+      "@flowfuse/node-red-dashboard": "1.37.0"
+    }
+  }
+]
