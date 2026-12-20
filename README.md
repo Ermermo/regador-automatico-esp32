@@ -89,4 +89,4 @@ regador-automatico-esp32/
 
 ## Contexto
 
-Projeto acadêmico desenvolvido no contexto de Ciência da Computação (2025.2).
+Projeto acadêmico desenvolvido no contexto de Ciência da Computação (2026.2).
